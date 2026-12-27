@@ -1,1 +1,16 @@
 docs/
+/target/
+*.card
+*.pwr
+scan*.bmp
+scan*.png
+/key-card*.pdf
+/data.pdf
+__pycache__/
+/my-edition/
+/card.png
+/card.bmp
+/page*.png
+/page*.bmp
+/restored.html
+/copy.html

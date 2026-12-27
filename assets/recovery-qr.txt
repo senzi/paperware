@@ -1,0 +1,8 @@
+Paperware 0.1 recovery notes. LE integers; slices exclude end.
+Scan grayscale. Grid pitch=35 dots. Dot pitch=scan dpi/(dots/in). From each cell's top-left grid line center, sample (x+2,y+2) dots right/down for x,y=0..31. Row-major bits LSB first: dark XOR ((x+y)%2==0). Pack 128 bytes b.
+CRC=CRC16/XMODEM init0. CRC(b[:94]) XOR 0x55AA must equal u16@94. If bad correct RS via libfec init_rs_char(8,0x187,112,11,32,127), recheck or discard.
+a=u32@0. If 0xffffffff: A=u32@4 padded bytes,L=u32@12 file bytes,mode@16=0,CRC16@28 over A bytes,ASCII ID.pwr@30. Group matching pages.
+Else offset=a&0xfffffff,g=a>>28. g=0: place b[4:94] at absolute offset. g=5: payload is 90 FF bytes XOR five 90-byte blocks from offset (zero pad tail); solve one missing by XOR. Verify CRC. F=buffer[:L].
+Card QR PWR1/hexID/key. Remove spaces/hyphens, uppercase. First 26 Crockford Base32 digits as big-endian integer to 16 bytes K; last 4 digits=top 20 bits SHA256(K).
+H=F[:37]; check PWR1,H[4:20]=ID,u32@33=L-53. P=AES128-GCM decrypt key K,nonce H[21:33],AAD H,cipher F[37:-16],tag last16. Abort on auth failure.
+e=2+LE16(P[:2]); N=LE64(P[e:e+8]) <=64MiB. Decode P[e+40:] per H[20]:0 raw,1 gzip,2 Brotli; cap N. Require N bytes and SHA256=P[e+8:e+40]. Save new HTML; never auto-run.

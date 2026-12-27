@@ -1,0 +1,8 @@
+*.bin binary
+*.gz binary
+*.pdf binary
+*.png binary
+assets/recovery-qr.txt -text
+samples/*.html -text whitespace=cr-at-eol
+samples/abyssal-garden/*.html -text
+samples/abyssal-garden/LICENSE -text
