@@ -27,15 +27,16 @@ def check(source, edition, folder, dpi, card_name):
     subprocess.run([EXE, "recover", output, card, *reversed(pages)], check=True)
     if output.read_bytes() != source.read_bytes():
         raise ValueError(f"HTML mismatch for {edition}")
-    print(edition.name, card_name, "byte-for-byte OK")
+    label = edition.relative_to(ROOT) if edition.is_relative_to(ROOT) else edition.name
+    print(label, card_name, "byte-for-byte OK")
 
 
 def main():
-    light = ROOT / "samples/星海漫游·轻量版.html"
-    full = ROOT / "samples/星海漫游.html"
+    light = ROOT / "samples/star-voyage/星海漫游·轻量版.html"
+    full = ROOT / "samples/star-voyage/星海漫游.html"
     for density in (75, 100, 150, 200):
         dpi = 300 if density <= 100 else 600
-        edition = ROOT / "samples" / str(density)
+        edition = ROOT / "samples/star-voyage" / str(density)
         with TemporaryDirectory() as tmp:
             check(light if dpi == 300 else full, edition, Path(tmp), dpi,
                   "key-card-dual.pdf" if density == 75 else "key-card.pdf")

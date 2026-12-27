@@ -6,17 +6,17 @@
 
 ![星海漫游轻量版公开样卡，左侧为密钥，右侧为恢复算法](assets/demo-card.png)
 
-## 先试一张纸
+## 先试印一张数据页
 
-有 300 dpi 扫描仪时，建议从《星海漫游·轻量版》开始。示例的密钥和原件均已公开，仅供测试。
+有 300 dpi 扫描仪时，建议从[《星海漫游·轻量版》](samples/star-voyage)开始。示例的密钥和原件均已公开，仅供测试。
 
-1. 下载 [75 档数据页](samples/75/data.pdf) 和 [配套双码卡](samples/75/key-card-dual.pdf)。A4 单面打印，选择实际大小 100%，关闭适应页面和省墨。用直尺检查页脚的 50 mm 标尺。
+1. 下载 [75 档数据页](samples/star-voyage/75/data.pdf) 和 [配套双码卡](samples/star-voyage/75/key-card-dual.pdf)。A4 单面打印，选择实际大小 100%，关闭适应页面和省墨。用直尺检查页脚的 50 mm 标尺。
 2. 分别扫描数据页和卡片，保存为 `page.png` 和 `card.png`。建议使用灰度、无锐化、无自动二值化。也支持 BMP。卡片可整张 A4 扫描。
-3. 构建下方工具，将两张图放入仓库根目录，在 PowerShell 运行以下命令。输出路径须尚不存在。
+3. 按下文[从源码构建](#从源码构建)生成工具，将两张图放入仓库根目录，在 PowerShell 运行以下命令。输出路径须尚不存在。
 
 ```powershell
 .\target\release\paperware.exe recover .\restored.html .\card.png .\page.png
-Get-FileHash .\restored.html, '.\samples\星海漫游·轻量版.html'
+Get-FileHash .\restored.html, '.\samples\star-voyage\星海漫游·轻量版.html'
 ```
 
 两个 SHA-256 应相同。程序不会自动预览或执行 HTML。纸卡左侧是密钥，右侧是[可公开的英文算法说明](assets/recovery-qr.txt)。**只分享说明时请单独发送右码或文本，整张卡包含明文密钥。**
@@ -27,7 +27,7 @@ Get-FileHash .\restored.html, '.\samples\星海漫游·轻量版.html'
 
 [样例与四档 PDF](samples/abyssal-garden) · [100 档数据页](samples/abyssal-garden/100/data.pdf) · [对应解密卡](samples/abyssal-garden/100/key-card.pdf) · [MIT 许可](samples/abyssal-garden/LICENSE)
 
-附署名和许可的样例经 Brotli 压缩并封装后为 39,412 B。300 dpi 扫描可选 75 档两页或 100 档一页。四套样张均已做数字回读，尚未实扫此作品。
+附署名和许可的样例经 Brotli 压缩并封装后为 39,412 B。300 dpi 扫描可选 75 档两页或 100 档一页。四套样张均已做数字回读。[100 档实扫](samples/abyssal-garden/README.md#100-档实扫记录)使用 300 dpi 实体数据页扫描图和密钥卡 PDF 渲染图，540 个块全部读出，恢复的 100,746 字节与样例完全一致。
 
 ## 从源码构建
 
@@ -45,7 +45,7 @@ cargo build --release --locked
 
 ```powershell
 $pw = '.\target\release\paperware.exe'
-& $pw issue '.\samples\星海漫游·轻量版.html' '.\my-edition' 75
+& $pw issue '.\samples\star-voyage\星海漫游·轻量版.html' '.\my-edition' 75
 ```
 
 标题取自文件名。`issue` 创建新目录，仅输出 `data.pdf` 和 `key-card.pdf`。每次制作都会生成新的编号和密钥。**重印请使用原 PDF**，不要混用不同发行物的卡片和数据页。私人发行物建议保存在仓库外。
@@ -62,14 +62,14 @@ $pw = '.\target\release\paperware.exe'
 
 档位表示每英寸数据点数。打印按 600 dpi 栅格排版，扫描分辨率另计。容量是整个 PWR1 封装的字节上限，包含文件名、摘要和认证信息。
 
-| 档位 | 建议扫描 | 单页上限 | 两页上限 | 公开样张与实测 |
-|---|---:|---:|---:|---|
-| 75 | 300 dpi | 21,600 B | 43,200 B | [轻量版](samples/75) · 实体数据页与双码卡均已回读 |
-| 100 | 300 dpi | 39,600 B | 79,200 B | [轻量版](samples/100) · 数字回读 |
-| 150 | 600 dpi | 96,736 B | 193,488 B | [完整两页版](samples/150) · 数字回读 |
-| 200 | 600 dpi | 175,488 B | 350,992 B | [完整单页版](samples/200) · 实体数据页与数字卡图回读 |
+| 档位 | 建议扫描 | 单页上限 | 两页上限 | 星海漫游 | Abyssal Garden |
+|---|---:|---:|---:|---|---|
+| 75 | 300 dpi | 21,600 B | 43,200 B | [轻量版一页](samples/star-voyage/75) · 实扫数据页和卡 | [两页](samples/abyssal-garden/75) |
+| 100 | 300 dpi | 39,600 B | 79,200 B | [轻量版一页](samples/star-voyage/100) | [一页](samples/abyssal-garden/100) · 实扫数据页 |
+| 150 | 600 dpi | 96,736 B | 193,488 B | [完整版两页](samples/star-voyage/150) | [一页](samples/abyssal-garden/150) |
+| 200 | 600 dpi | 175,488 B | 350,992 B | [完整版一页](samples/star-voyage/200) · 实扫数据页 | [一页](samples/abyssal-garden/200) |
 
-75 档目录保留了同一发行物的旧单码卡和新双码卡，其余目录为早期单码样张。新制作均为双码。每个目录中的卡片只适用于对应数据页。
+八套样张都通过了 PDF 数字回读。表中仅标注实扫数据页的两次测试使用了密钥卡 PDF 渲染图。不同作品或档位的密钥不能混用。《星海漫游》75 档的旧单码卡和新双码卡可通用，其余三档保留早期单码卡。新制作的卡片均为双码。
 
 实测中，75 档的 300 dpi 扫描读出 285 个块，无需冗余补块。200 档一次实际约 300 dpi 的扫描未识别页头，换用 eSCL 直连后以 600 dpi 扫描成功，冗余补回 37 个块。结果仅代表这些样本。整张 A4 在 300 dpi 下约为 2480 × 3508 像素，600 dpi 下约为 4961 × 7016 像素。遇到失败先检查实际图像尺寸和打印缩放，再考虑降低发行密度。
 
